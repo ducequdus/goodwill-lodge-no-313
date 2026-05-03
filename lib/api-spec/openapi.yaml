@@ -1,22 +1,34 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Goodwill Lodge No. 313 API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
-    description: Health operations
+  - name: auth
+  - name: lodge
+  - name: officers
+  - name: past-masters
+  - name: events
+  - name: gallery
+  - name: outreach
+  - name: inquiries
+  - name: contact
+  - name: users
+  - name: announcements
+  - name: documents
+  - name: dashboard
+  - name: ai
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +36,1213 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # AUTH
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginBody"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUser"
+        "401":
+          description: Invalid credentials
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUser"
+        "401":
+          description: Not authenticated
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register new member account (pending approval)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterBody"
+      responses:
+        "201":
+          description: Registration submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUser"
+
+  /auth/change-password:
+    post:
+      operationId: changePassword
+      tags: [auth]
+      summary: Change password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangePasswordBody"
+      responses:
+        "200":
+          description: Password changed
+
+  # LODGE SETTINGS
+  /lodge/settings:
+    get:
+      operationId: getLodgeSettings
+      tags: [lodge]
+      summary: Get lodge settings
+      responses:
+        "200":
+          description: Lodge settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LodgeSettings"
+    patch:
+      operationId: updateLodgeSettings
+      tags: [lodge]
+      summary: Update lodge settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateLodgeSettingsBody"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LodgeSettings"
+
+  /lodge/pages:
+    get:
+      operationId: getPages
+      tags: [lodge]
+      summary: Get all editable pages
+      responses:
+        "200":
+          description: Pages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Page"
+
+  /lodge/pages/{slug}:
+    get:
+      operationId: getPage
+      tags: [lodge]
+      summary: Get a page by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+    patch:
+      operationId: updatePage
+      tags: [lodge]
+      summary: Update a page
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePageBody"
+      responses:
+        "200":
+          description: Updated page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+
+  # OFFICERS
+  /officers:
+    get:
+      operationId: listOfficers
+      tags: [officers]
+      summary: List officers
+      parameters:
+        - name: activeOnly
+          in: query
+          schema:
+            type: boolean
+        - name: publicOnly
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Officers list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Officer"
+    post:
+      operationId: createOfficer
+      tags: [officers]
+      summary: Create officer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOfficerBody"
+      responses:
+        "201":
+          description: Created officer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Officer"
+
+  /officers/{id}:
+    get:
+      operationId: getOfficer
+      tags: [officers]
+      summary: Get officer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Officer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Officer"
+    patch:
+      operationId: updateOfficer
+      tags: [officers]
+      summary: Update officer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOfficerBody"
+      responses:
+        "200":
+          description: Updated officer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Officer"
+    delete:
+      operationId: deleteOfficer
+      tags: [officers]
+      summary: Delete officer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # PAST WORSHIPFUL MASTERS
+  /past-masters:
+    get:
+      operationId: listPastMasters
+      tags: [past-masters]
+      summary: List past worshipful masters
+      parameters:
+        - name: publicOnly
+          in: query
+          schema:
+            type: boolean
+        - name: featuredOnly
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Past masters list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PastMaster"
+    post:
+      operationId: createPastMaster
+      tags: [past-masters]
+      summary: Create past master
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePastMasterBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PastMaster"
+
+  /past-masters/{id}:
+    get:
+      operationId: getPastMaster
+      tags: [past-masters]
+      summary: Get past master
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Past master
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PastMaster"
+    patch:
+      operationId: updatePastMaster
+      tags: [past-masters]
+      summary: Update past master
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePastMasterBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PastMaster"
+    delete:
+      operationId: deletePastMaster
+      tags: [past-masters]
+      summary: Delete past master
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # EVENTS
+  /events:
+    get:
+      operationId: listEvents
+      tags: [events]
+      summary: List events
+      parameters:
+        - name: publicOnly
+          in: query
+          schema:
+            type: boolean
+        - name: upcoming
+          in: query
+          schema:
+            type: boolean
+        - name: featuredOnly
+          in: query
+          schema:
+            type: boolean
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Events list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+    post:
+      operationId: createEvent
+      tags: [events]
+      summary: Create event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEventBody"
+      responses:
+        "201":
+          description: Created event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+
+  /events/{id}:
+    get:
+      operationId: getEvent
+      tags: [events]
+      summary: Get event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+    patch:
+      operationId: updateEvent
+      tags: [events]
+      summary: Update event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateEventBody"
+      responses:
+        "200":
+          description: Updated event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+    delete:
+      operationId: deleteEvent
+      tags: [events]
+      summary: Delete event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # GALLERY
+  /gallery:
+    get:
+      operationId: listGalleryItems
+      tags: [gallery]
+      summary: List gallery items
+      parameters:
+        - name: publicOnly
+          in: query
+          schema:
+            type: boolean
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: featuredOnly
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Gallery items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GalleryItem"
+    post:
+      operationId: createGalleryItem
+      tags: [gallery]
+      summary: Create gallery item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGalleryItemBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryItem"
+
+  /gallery/{id}:
+    get:
+      operationId: getGalleryItem
+      tags: [gallery]
+      summary: Get gallery item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Gallery item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryItem"
+    patch:
+      operationId: updateGalleryItem
+      tags: [gallery]
+      summary: Update gallery item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateGalleryItemBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryItem"
+    delete:
+      operationId: deleteGalleryItem
+      tags: [gallery]
+      summary: Delete gallery item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # COMMUNITY OUTREACH
+  /outreach:
+    get:
+      operationId: listOutreachPosts
+      tags: [outreach]
+      summary: List outreach posts
+      parameters:
+        - name: publicOnly
+          in: query
+          schema:
+            type: boolean
+        - name: featuredOnly
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Outreach posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OutreachPost"
+    post:
+      operationId: createOutreachPost
+      tags: [outreach]
+      summary: Create outreach post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOutreachPostBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OutreachPost"
+
+  /outreach/{id}:
+    get:
+      operationId: getOutreachPost
+      tags: [outreach]
+      summary: Get outreach post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Outreach post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OutreachPost"
+    patch:
+      operationId: updateOutreachPost
+      tags: [outreach]
+      summary: Update outreach post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOutreachPostBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OutreachPost"
+    delete:
+      operationId: deleteOutreachPost
+      tags: [outreach]
+      summary: Delete outreach post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # MEMBERSHIP INQUIRIES
+  /inquiries:
+    get:
+      operationId: listInquiries
+      tags: [inquiries]
+      summary: List membership inquiries (admin)
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Inquiries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MembershipInquiry"
+    post:
+      operationId: createInquiry
+      tags: [inquiries]
+      summary: Submit membership inquiry (public)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInquiryBody"
+      responses:
+        "201":
+          description: Submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipInquiry"
+
+  /inquiries/{id}:
+    get:
+      operationId: getInquiry
+      tags: [inquiries]
+      summary: Get inquiry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Inquiry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipInquiry"
+    patch:
+      operationId: updateInquiry
+      tags: [inquiries]
+      summary: Update inquiry status/notes
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateInquiryBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipInquiry"
+
+  # CONTACT MESSAGES
+  /contact:
+    get:
+      operationId: listContactMessages
+      tags: [contact]
+      summary: List contact messages (admin)
+      responses:
+        "200":
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContactMessage"
+    post:
+      operationId: createContactMessage
+      tags: [contact]
+      summary: Submit contact message (public)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContactMessageBody"
+      responses:
+        "201":
+          description: Submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactMessage"
+
+  /contact/{id}:
+    get:
+      operationId: getContactMessage
+      tags: [contact]
+      summary: Get contact message
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Message
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactMessage"
+    patch:
+      operationId: updateContactMessage
+      tags: [contact]
+      summary: Update message status/notes
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateContactMessageBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactMessage"
+
+  # USERS
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List users/members
+      parameters:
+        - name: role
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Create user (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserBody"
+      responses:
+        "201":
+          description: Created user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    patch:
+      operationId: updateUser
+      tags: [users]
+      summary: Update user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserBody"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      operationId: deleteUser
+      tags: [users]
+      summary: Delete user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # MEMBER ANNOUNCEMENTS
+  /announcements:
+    get:
+      operationId: listAnnouncements
+      tags: [announcements]
+      summary: List member announcements
+      parameters:
+        - name: publishedOnly
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Announcements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Announcement"
+    post:
+      operationId: createAnnouncement
+      tags: [announcements]
+      summary: Create announcement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAnnouncementBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Announcement"
+
+  /announcements/{id}:
+    get:
+      operationId: getAnnouncement
+      tags: [announcements]
+      summary: Get announcement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Announcement
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Announcement"
+    patch:
+      operationId: updateAnnouncement
+      tags: [announcements]
+      summary: Update announcement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAnnouncementBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Announcement"
+    delete:
+      operationId: deleteAnnouncement
+      tags: [announcements]
+      summary: Delete announcement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # DOCUMENTS
+  /documents:
+    get:
+      operationId: listDocuments
+      tags: [documents]
+      summary: List documents
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Document"
+    post:
+      operationId: createDocument
+      tags: [documents]
+      summary: Create document
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDocumentBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+
+  /documents/{id}:
+    get:
+      operationId: getDocument
+      tags: [documents]
+      summary: Get document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Document
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+    patch:
+      operationId: updateDocument
+      tags: [documents]
+      summary: Update document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDocumentBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+    delete:
+      operationId: deleteDocument
+      tags: [documents]
+      summary: Delete document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # DASHBOARD
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get admin dashboard summary
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/audit-logs:
+    get:
+      operationId: listAuditLogs
+      tags: [dashboard]
+      summary: List audit logs
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+        - name: entityType
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Audit logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AuditLog"
+
+  # AI ASSISTANT
+  /ai/logs:
+    get:
+      operationId: listAiLogs
+      tags: [ai]
+      summary: List AI assistant logs
+      responses:
+        "200":
+          description: AI logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AiLog"
+    post:
+      operationId: createAiLog
+      tags: [ai]
+      summary: Log AI assistant usage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAiLogBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiLog"
+
+  /ai/templates:
+    get:
+      operationId: listAiTemplates
+      tags: [ai]
+      summary: List AI prompt templates
+      responses:
+        "200":
+          description: Templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AiTemplate"
+    post:
+      operationId: createAiTemplate
+      tags: [ai]
+      summary: Create AI prompt template
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAiTemplateBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiTemplate"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +1250,970 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    LoginBody:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required: [email, password]
+
+    RegisterBody:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        phone:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+      required: [email, password, firstName, lastName]
+
+    ChangePasswordBody:
+      type: object
+      properties:
+        currentPassword:
+          type: string
+        newPassword:
+          type: string
+      required: [currentPassword, newPassword]
+
+    AuthUser:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+        createdAt:
+          type: string
+      required: [id, email, firstName, lastName, role, status, createdAt]
+
+    LodgeSettings:
+      type: object
+      properties:
+        id:
+          type: integer
+        lodgeName:
+          type: string
+        lodgeNumber:
+          type: string
+        establishedDate:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        jurisdiction:
+          type: string
+        missionStatement:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        grandLodgeUrl:
+          type: ["string", "null"]
+        facebookUrl:
+          type: ["string", "null"]
+        instagramUrl:
+          type: ["string", "null"]
+        twitterUrl:
+          type: ["string", "null"]
+        youtubeUrl:
+          type: ["string", "null"]
+        contactEmail:
+          type: ["string", "null"]
+        contactPhone:
+          type: ["string", "null"]
+        footerText:
+          type: ["string", "null"]
+        updatedAt:
+          type: string
+      required: [id, lodgeName, lodgeNumber, establishedDate, city, state, jurisdiction, updatedAt]
+
+    UpdateLodgeSettingsBody:
+      type: object
+      properties:
+        lodgeName:
+          type: string
+        lodgeNumber:
+          type: string
+        establishedDate:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        jurisdiction:
+          type: string
+        missionStatement:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        grandLodgeUrl:
+          type: ["string", "null"]
+        facebookUrl:
+          type: ["string", "null"]
+        instagramUrl:
+          type: ["string", "null"]
+        twitterUrl:
+          type: ["string", "null"]
+        youtubeUrl:
+          type: ["string", "null"]
+        contactEmail:
+          type: ["string", "null"]
+        contactPhone:
+          type: ["string", "null"]
+        footerText:
+          type: ["string", "null"]
+
+    Page:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        metaDescription:
+          type: ["string", "null"]
+        updatedAt:
+          type: string
+      required: [id, slug, title, content, updatedAt]
+
+    UpdatePageBody:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        metaDescription:
+          type: ["string", "null"]
+
+    Officer:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        title:
+          type: string
+        termYear:
+          type: ["string", "null"]
+        bio:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        contactEmail:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        isPublic:
+          type: boolean
+        displayOrder:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, fullName, title, isActive, isPublic, displayOrder, createdAt, updatedAt]
+
+    CreateOfficerBody:
+      type: object
+      properties:
+        fullName:
+          type: string
+        title:
+          type: string
+        termYear:
+          type: ["string", "null"]
+        bio:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        contactEmail:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        isPublic:
+          type: boolean
+        displayOrder:
+          type: integer
+      required: [fullName, title, isActive, isPublic, displayOrder]
+
+    UpdateOfficerBody:
+      type: object
+      properties:
+        fullName:
+          type: string
+        title:
+          type: string
+        termYear:
+          type: ["string", "null"]
+        bio:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        contactEmail:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        isPublic:
+          type: boolean
+        displayOrder:
+          type: integer
+
+    PastMaster:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        yearsServed:
+          type: ["string", "null"]
+        bio:
+          type: ["string", "null"]
+        notableContribution:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        isInMemoriam:
+          type: boolean
+        isFeatured:
+          type: boolean
+        isPublished:
+          type: boolean
+        displayOrder:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, fullName, isInMemoriam, isFeatured, isPublished, displayOrder, createdAt, updatedAt]
+
+    CreatePastMasterBody:
+      type: object
+      properties:
+        fullName:
+          type: string
+        yearsServed:
+          type: ["string", "null"]
+        bio:
+          type: ["string", "null"]
+        notableContribution:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        isInMemoriam:
+          type: boolean
+        isFeatured:
+          type: boolean
+        isPublished:
+          type: boolean
+        displayOrder:
+          type: integer
+      required: [fullName, isInMemoriam, isFeatured, isPublished, displayOrder]
+
+    UpdatePastMasterBody:
+      type: object
+      properties:
+        fullName:
+          type: string
+        yearsServed:
+          type: ["string", "null"]
+        bio:
+          type: ["string", "null"]
+        notableContribution:
+          type: ["string", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        isInMemoriam:
+          type: boolean
+        isFeatured:
+          type: boolean
+        isPublished:
+          type: boolean
+        displayOrder:
+          type: integer
+
+    Event:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: ["string", "null"]
+        eventDate:
+          type: string
+        startTime:
+          type: ["string", "null"]
+        endTime:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        flyerUrl:
+          type: ["string", "null"]
+        registrationUrl:
+          type: ["string", "null"]
+        showRsvpButton:
+          type: boolean
+        isFeatured:
+          type: boolean
+        visibility:
+          type: string
+        status:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, title, eventDate, showRsvpButton, isFeatured, visibility, status, createdAt, updatedAt]
+
+    CreateEventBody:
+      type: object
+      properties:
+        title:
+          type: string
+        category:
+          type: ["string", "null"]
+        eventDate:
+          type: string
+        startTime:
+          type: ["string", "null"]
+        endTime:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        flyerUrl:
+          type: ["string", "null"]
+        registrationUrl:
+          type: ["string", "null"]
+        showRsvpButton:
+          type: boolean
+        isFeatured:
+          type: boolean
+        visibility:
+          type: string
+        status:
+          type: string
+      required: [title, eventDate, showRsvpButton, isFeatured, visibility, status]
+
+    UpdateEventBody:
+      type: object
+      properties:
+        title:
+          type: string
+        category:
+          type: ["string", "null"]
+        eventDate:
+          type: string
+        startTime:
+          type: ["string", "null"]
+        endTime:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        flyerUrl:
+          type: ["string", "null"]
+        registrationUrl:
+          type: ["string", "null"]
+        showRsvpButton:
+          type: boolean
+        isFeatured:
+          type: boolean
+        visibility:
+          type: string
+        status:
+          type: string
+
+    GalleryItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        caption:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        mediaUrl:
+          type: string
+        mediaType:
+          type: string
+        category:
+          type: ["string", "null"]
+        itemDate:
+          type: ["string", "null"]
+        isFeatured:
+          type: boolean
+        visibility:
+          type: string
+        displayOrder:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, title, mediaUrl, mediaType, isFeatured, visibility, displayOrder, createdAt, updatedAt]
+
+    CreateGalleryItemBody:
+      type: object
+      properties:
+        title:
+          type: string
+        caption:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        mediaUrl:
+          type: string
+        mediaType:
+          type: string
+        category:
+          type: ["string", "null"]
+        itemDate:
+          type: ["string", "null"]
+        isFeatured:
+          type: boolean
+        visibility:
+          type: string
+        displayOrder:
+          type: integer
+      required: [title, mediaUrl, mediaType, isFeatured, visibility, displayOrder]
+
+    UpdateGalleryItemBody:
+      type: object
+      properties:
+        title:
+          type: string
+        caption:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        mediaUrl:
+          type: string
+        mediaType:
+          type: string
+        category:
+          type: ["string", "null"]
+        itemDate:
+          type: ["string", "null"]
+        isFeatured:
+          type: boolean
+        visibility:
+          type: string
+        displayOrder:
+          type: integer
+
+    OutreachPost:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        isFeatured:
+          type: boolean
+        isPublished:
+          type: boolean
+        publishedAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, title, content, isFeatured, isPublished, createdAt, updatedAt]
+
+    CreateOutreachPostBody:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        isFeatured:
+          type: boolean
+        isPublished:
+          type: boolean
+      required: [title, content, isFeatured, isPublished]
+
+    UpdateOutreachPostBody:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        isFeatured:
+          type: boolean
+        isPublished:
+          type: boolean
+
+    MembershipInquiry:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        heardAboutUs:
+          type: ["string", "null"]
+        message:
+          type: ["string", "null"]
+        status:
+          type: string
+        internalNotes:
+          type: ["string", "null"]
+        isArchived:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, fullName, email, status, isArchived, createdAt, updatedAt]
+
+    CreateInquiryBody:
+      type: object
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        heardAboutUs:
+          type: ["string", "null"]
+        message:
+          type: ["string", "null"]
+        consentGiven:
+          type: boolean
+      required: [fullName, email, consentGiven]
+
+    UpdateInquiryBody:
+      type: object
+      properties:
+        status:
+          type: string
+        internalNotes:
+          type: ["string", "null"]
+        isArchived:
+          type: boolean
+
+    ContactMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        topic:
+          type: ["string", "null"]
+        message:
+          type: string
+        status:
+          type: string
+        internalNotes:
+          type: ["string", "null"]
+        isArchived:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, name, email, message, status, isArchived, createdAt, updatedAt]
+
+    CreateContactMessageBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        topic:
+          type: ["string", "null"]
+        message:
+          type: string
+        consentGiven:
+          type: boolean
+      required: [name, email, message, consentGiven]
+
+    UpdateContactMessageBody:
+      type: object
+      properties:
+        status:
+          type: string
+        internalNotes:
+          type: ["string", "null"]
+        isArchived:
+          type: boolean
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+        phone:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        lastLoginAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, email, firstName, lastName, role, status, createdAt, updatedAt]
+
+    CreateUserBody:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+        phone:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+      required: [email, password, firstName, lastName, role, status]
+
+    UpdateUserBody:
+      type: object
+      properties:
+        email:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+        phone:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+
+    Announcement:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        visibleToRoles:
+          type: string
+        isPublished:
+          type: boolean
+        publishedAt:
+          type: ["string", "null"]
+        createdById:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, title, content, visibleToRoles, isPublished, createdAt, updatedAt]
+
+    CreateAnnouncementBody:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        visibleToRoles:
+          type: string
+        isPublished:
+          type: boolean
+      required: [title, content, visibleToRoles, isPublished]
+
+    UpdateAnnouncementBody:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        visibleToRoles:
+          type: string
+        isPublished:
+          type: boolean
+
+    Document:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        fileUrl:
+          type: string
+        fileType:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        visibleToRoles:
+          type: string
+        isArchived:
+          type: boolean
+        uploadedById:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, title, fileUrl, visibleToRoles, isArchived, createdAt, updatedAt]
+
+    CreateDocumentBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        fileUrl:
+          type: string
+        fileType:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        visibleToRoles:
+          type: string
+      required: [title, fileUrl, visibleToRoles]
+
+    UpdateDocumentBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        fileUrl:
+          type: string
+        fileType:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        visibleToRoles:
+          type: string
+        isArchived:
+          type: boolean
+
+    DashboardSummary:
+      type: object
+      properties:
+        totalMembers:
+          type: integer
+        pendingMembers:
+          type: integer
+        upcomingEvents:
+          type: integer
+        newInquiries:
+          type: integer
+        newContactMessages:
+          type: integer
+        pendingDrafts:
+          type: integer
+        recentInquiries:
+          type: array
+          items:
+            $ref: "#/components/schemas/MembershipInquiry"
+        recentMessages:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContactMessage"
+        upcomingEventsList:
+          type: array
+          items:
+            $ref: "#/components/schemas/Event"
+        recentAuditLogs:
+          type: array
+          items:
+            $ref: "#/components/schemas/AuditLog"
+      required: [totalMembers, pendingMembers, upcomingEvents, newInquiries, newContactMessages, pendingDrafts, recentInquiries, recentMessages, upcomingEventsList, recentAuditLogs]
+
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: ["integer", "null"]
+        userEmail:
+          type: ["string", "null"]
+        userRole:
+          type: ["string", "null"]
+        action:
+          type: string
+        entityType:
+          type: string
+        entityId:
+          type: ["string", "null"]
+        summary:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required: [id, action, entityType, createdAt]
+
+    AiLog:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        userRole:
+          type: string
+        promptCategory:
+          type: string
+        promptText:
+          type: ["string", "null"]
+        outputSummary:
+          type: ["string", "null"]
+        actionTaken:
+          type: ["string", "null"]
+        confirmationStatus:
+          type: string
+        createdAt:
+          type: string
+      required: [id, userId, userRole, promptCategory, confirmationStatus, createdAt]
+
+    CreateAiLogBody:
+      type: object
+      properties:
+        promptCategory:
+          type: string
+        promptText:
+          type: ["string", "null"]
+        outputSummary:
+          type: ["string", "null"]
+        actionTaken:
+          type: ["string", "null"]
+        confirmationStatus:
+          type: string
+      required: [promptCategory, confirmationStatus]
+
+    AiTemplate:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        templateText:
+          type: string
+        rolesAllowed:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required: [id, name, category, templateText, rolesAllowed, isActive, createdAt, updatedAt]
+
+    CreateAiTemplateBody:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        templateText:
+          type: string
+        rolesAllowed:
+          type: string
+        isActive:
+          type: boolean
+      required: [name, category, templateText, rolesAllowed, isActive]

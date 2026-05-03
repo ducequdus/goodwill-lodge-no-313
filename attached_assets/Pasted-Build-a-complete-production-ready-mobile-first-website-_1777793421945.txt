@@ -1,0 +1,1043 @@
+Build a complete, production-ready, mobile-first website and admin-managed content system for Goodwill Lodge No. 313, Free & Accepted Masons, Prince Hall Affiliated, located in Ferris, Texas, under the jurisdiction of the Most Worshipful Prince Hall Grand Lodge of Texas.
+
+This project must include the full public-facing website, secure admin dashboard, members-only portal, editable lodge content, role-based permissions, events, gallery, officers, past worshipful masters, membership inquiry, and Deuce AI Assistant placeholder module.
+
+IMPORTANT:
+Do not build this as a static brochure site. Build it as a dynamic, admin-editable lodge website system.
+
+Use the uploaded Goodwill Lodge No. 313 logo as the primary brand asset.
+
+Core Brand Information:
+- Lodge Name: Goodwill Lodge No. 313
+- Lodge Type: Free & Accepted Masons, Prince Hall Affiliated
+- Jurisdiction: Most Worshipful Prince Hall Grand Lodge of Texas
+- City: Ferris, Texas
+- Established: August 23, 1947
+- Grand Lodge Website: https://www.mwphglotx.org/
+
+Design Direction:
+Create a dignified, official, historical, fraternal, and institutional website.
+The site should feel respectful, polished, trustworthy, and premium.
+Use the lodge logo as the central visual identity.
+
+Color Palette:
+- Deep navy blue
+- Antique gold
+- Ivory/off-white
+- Black accents
+
+Typography:
+- Formal serif headings
+- Clean readable body font
+- Strong spacing
+- Clear hierarchy
+- Mobile-first layout
+
+Public Site Navigation:
+- Home
+- About
+  - About Goodwill Lodge
+  - About Prince Hall
+- History
+  - Lodge History
+  - Past Worshipful Masters
+- Officers
+- Events
+- Gallery
+- Community Outreach
+- Membership Inquiry
+- Contact
+- Members Login
+
+Grand Lodge Link:
+Add a visible external link to:
+https://www.mwphglotx.org/
+
+Label it:
+“Visit the MWPHGLTX Official Website”
+
+Place this link:
+- Footer
+- About Goodwill Lodge page
+- About Prince Hall page
+- Lodge History page
+- Contact page
+
+PUBLIC CONTENT RESTRICTIONS:
+Do NOT display any of the following on the public website:
+- Dues
+- Initiation fees
+- Degree fees
+- Ritual content
+- Degree work
+- Private lodge meetings
+- Internal lodge business
+- Meeting minutes
+- Member-only announcements
+- Private financial information
+- Member roster
+- Sensitive documents
+- Restricted Masonic content
+
+All sensitive information must only be available behind secure login with role-based access.
+
+TECH STACK:
+Use a modern full-stack web app structure suitable for Replit.
+Recommended stack:
+- React
+- TypeScript
+- Tailwind CSS
+- Node/Express or equivalent backend
+- PostgreSQL-compatible database
+- Secure authentication
+- Role-based access control
+- File upload/storage abstraction
+- Environment variables for secrets
+- Migration-friendly database schema
+
+Do not use in-memory storage for core data.
+
+DATABASE REQUIREMENTS:
+Create persistent database tables for:
+- users
+- roles
+- permissions
+- lodge_settings
+- pages
+- officers
+- past_worshipful_masters
+- events
+- gallery_items
+- community_outreach_posts
+- membership_inquiries
+- contact_messages
+- documents
+- member_announcements
+- audit_logs
+- ai_assistant_logs
+- ai_prompt_templates
+- member_only_content
+- login_sessions or auth tracking if needed
+
+USER ROLES:
+Create these roles:
+- Super Admin
+- Lodge Admin
+- Worshipful Master
+- Senior Warden
+- Junior Warden
+- Secretary
+- Treasurer
+- Officer
+- Content Editor
+- Member
+
+Role Rules:
+- Super Admin can manage everything.
+- Lodge Admin can manage lodge website content and users.
+- Worshipful Master has leadership-level access.
+- Senior Warden has operational planning access.
+- Junior Warden has fellowship/event support access.
+- Secretary has admin/document/member communication access.
+- Treasurer has financial advisory/document access but cannot expose financial info publicly.
+- Officer has officer-level resources.
+- Content Editor can edit public content but cannot manage sensitive members-only records unless granted.
+- Member can only view approved members-only content.
+
+Create role-based access control at the backend level, not just frontend hiding.
+
+PUBLIC WEBSITE PAGES:
+
+1. HOME PAGE
+
+Hero Section:
+- Large lodge logo
+- Title: Goodwill Lodge No. 313
+- Subtitle: Free & Accepted Masons, Prince Hall Affiliated
+- Location: Ferris, Texas
+- Established August 23, 1947
+- Buttons:
+  - Learn About Us
+  - View Events
+  - Membership Inquiry
+
+Homepage Sections:
+- Welcome Message
+- Quick Navigation Cards
+- Featured Event
+- Legacy of Leadership Preview
+- Community Impact Preview
+- Gallery Preview
+- Membership Inquiry CTA
+- MWPHGLTX Grand Lodge Link
+- Footer
+
+Homepage Welcome Copy:
+“Welcome to Goodwill Lodge No. 313, a Prince Hall Affiliated lodge proudly serving Ferris, Texas under the jurisdiction of the Most Worshipful Prince Hall Grand Lodge of Texas. Our lodge is built on brotherhood, charity, leadership, service, and the preservation of a proud Masonic legacy.”
+
+Quick Cards:
+- About Goodwill Lodge
+- About Prince Hall
+- Officers
+- Events
+- Gallery
+- Past Worshipful Masters
+- Community Outreach
+- Membership Inquiry
+
+2. ABOUT GOODWILL LODGE PAGE
+
+Page Purpose:
+Explain who Goodwill Lodge No. 313 is.
+
+Content:
+“Goodwill Lodge No. 313 is a Prince Hall Affiliated Masonic lodge located in Ferris, Texas. Established August 23, 1947, the lodge continues a legacy rooted in faith, brotherhood, charity, leadership, and service to the community.
+
+As a constituent lodge under the Most Worshipful Prince Hall Grand Lodge of Texas, Goodwill Lodge No. 313 honors the historic mission of Prince Hall Freemasonry while serving the needs of today’s community.
+
+Our lodge stands as a place of unity, moral growth, civic responsibility, and meaningful service.”
+
+Include:
+- Mission Statement
+- Jurisdiction statement
+- Grand Lodge link
+- Lodge values
+- Editable image/banner area
+
+Mission Statement:
+“The mission of Goodwill Lodge No. 313 is to promote brotherhood, charity, morality, leadership, and community service while preserving the legacy and principles of Prince Hall Freemasonry.”
+
+3. ABOUT PRINCE HALL PAGE
+
+Create a public educational page.
+
+Page Title:
+About Prince Hall
+
+Subtitle:
+Founder of Prince Hall Freemasonry and a champion of liberty, dignity, and brotherhood
+
+Content:
+“Prince Hall is recognized as the founder of Prince Hall Freemasonry and one of the most important figures in the history of Black Masonry in America. His legacy represents dignity, liberty, faith, perseverance, education, and brotherhood.
+
+In 1775, Prince Hall and fourteen other men were initiated into Masonry. In 1784, a charter was issued for African Lodge No. 459, establishing a foundation that would grow into what is known today as Prince Hall Freemasonry.
+
+Prince Hall Freemasonry became a powerful institution of leadership, mutual support, moral development, and community service for Black men in America and beyond.”
+
+Timeline:
+- 1738: Traditional birth year of Prince Hall
+- 1775: Prince Hall and fourteen men initiated into Masonry
+- 1784: Charter issued for African Lodge No. 459
+- 1807: Prince Hall passed away
+- Today: Prince Hall Freemasonry continues through lodges across the country
+
+Legacy Statement:
+“The legacy of Prince Hall lives through every lodge that carries forward the principles of brotherhood, justice, charity, and service. Goodwill Lodge No. 313 honors that legacy through its continued work in Ferris, Texas.”
+
+Page Sections:
+- Hero
+- Biography
+- Timeline
+- Legacy
+- Optional quote
+- Optional image upload area
+- Source/credit section
+- Grand Lodge link
+
+Important:
+Do not copy long copyrighted text from outside sources. Use original summarized wording and source attribution.
+
+4. LODGE HISTORY PAGE
+
+Content:
+“Goodwill Lodge No. 313 was established on August 23, 1947, and has served Ferris, Texas as part of the proud tradition of Prince Hall Freemasonry.
+
+The lodge’s history is connected to the broader legacy of the Most Worshipful Prince Hall Grand Lodge of Texas and the national history of Prince Hall Masonry. Through generations of leadership, service, and fellowship, Goodwill Lodge No. 313 has remained committed to uplifting its members and the surrounding community.
+
+This page preserves the story of the lodge, its milestones, its leadership, and the brothers who helped shape its path.”
+
+Include:
+- Editable historical timeline
+- Key milestones
+- Lodge legacy section
+- Optional historical photos
+- Grand Lodge link
+- Admin-editable content blocks
+
+5. PAST WORSHIPFUL MASTERS PAGE
+
+Create a public historical archive page.
+
+Title:
+Past Worshipful Masters
+
+Subtitle:
+Honoring the leaders who helped shape the legacy of Goodwill Lodge No. 313
+
+Intro Copy:
+“The strength of Goodwill Lodge No. 313 is built upon the leadership, vision, and service of those who have come before us. We honor our Past Worshipful Masters for their dedication to the craft, their stewardship of the lodge, and their commitment to the community.
+
+Each name represents a chapter in the continuing story of Goodwill Lodge No. 313.”
+
+Each Past Worshipful Master record must include:
+- Full name
+- Years served
+- Optional photo
+- Optional short bio
+- Optional notable contribution
+- Optional In Memoriam badge
+- Featured toggle
+- Draft/public toggle
+- Display order
+
+Display:
+- Premium timeline layout by default
+- Optional card/grid view
+- Search by name
+- Filter by year
+- Group by decade
+- Mobile responsive
+
+Homepage Preview:
+Add “Legacy of Leadership” homepage section showing 3 to 4 featured Past Worshipful Masters.
+
+Admin must be able to:
+- Add entries
+- Edit entries
+- Delete/archive entries
+- Upload photos
+- Mark featured
+- Mark In Memoriam
+- Bulk import via CSV
+- Save as draft until verified
+- Reorder entries
+- Audit all changes
+
+Do not publish unverified names or years by default. Allow draft mode.
+
+6. OFFICERS PAGE
+
+Create a dynamic Officers page.
+
+Intro:
+“The officers of Goodwill Lodge No. 313 are entrusted with the responsibility of leadership, service, administration, and preserving the dignity of the lodge.
+
+Each officer serves in support of the lodge’s mission, its members, and the community.”
+
+Officer records must include:
+- Photo upload
+- Full name
+- Officer title
+- Term year/service period
+- Short bio
+- Optional contact info
+- Active/inactive toggle
+- Public/private visibility toggle
+- Display order
+
+Officer cards:
+- Gold-framed photo
+- Name
+- Title
+- Term
+- Bio
+
+Do not hardcode officer names. Officers rotate, so admin must manage this fully.
+
+7. EVENTS PAGE
+
+Create a public Events page managed by admins.
+
+Each event must include:
+- Event title
+- Event category/type
+- Date
+- Start time
+- End time
+- Location or “Location to be announced”
+- Description
+- Flyer/image upload
+- RSVP/contact button toggle
+- Registration/external link field
+- Featured event toggle
+- Public/private/members-only visibility
+- Status:
+  - Draft
+  - Published
+  - Cancelled
+  - Completed
+  - Archived
+
+Public Events page should show only public published events.
+
+Display Sections:
+- Featured Event
+- Upcoming Events
+- Past Events Archive
+- Event Gallery
+- Add to Calendar button
+
+Do not show private lodge meetings, degree work, initiation information, dues-related events, internal business meetings, or member-only events publicly unless specifically marked public-safe by an admin.
+
+Private events must only appear in the members-only portal.
+
+8. GALLERY PAGE
+
+Create a public Gallery page for pictures and videos.
+
+Purpose:
+Showcase the life of Goodwill Lodge No. 313 through public-approved photos and videos from events, community service, brotherhood moments, installations, anniversaries, and historical highlights.
+
+Categories:
+- Community Service
+- Lodge Events
+- Installations
+- Anniversaries
+- Historical Photos
+- Past Worshipful Masters
+- Community Outreach
+
+Each gallery item must include:
+- Image or video
+- Title
+- Caption
+- Optional description
+- Date
+- Category/tag
+- Featured toggle
+- Public/private/members-only visibility
+- Display order
+
+Video Support:
+- Upload video files if supported
+- Embed YouTube/Vimeo links
+- Video thumbnails
+
+Display:
+- Responsive grid
+- Lightbox viewer
+- Video modal
+- Mobile swipe navigation
+- Lazy loading
+- Image compression
+- Thumbnail previews
+
+Admin Controls:
+- Upload photos/videos
+- Bulk upload images
+- Add/edit captions
+- Categorize items
+- Reorder items
+- Mark featured
+- Archive/delete
+- Public/private/members-only toggle
+
+Do not display private lodge meetings, ritual work, degree work, or restricted Masonic content.
+
+Homepage Preview:
+Show 4 to 6 recent or featured gallery items with a “View Full Gallery” button.
+
+9. COMMUNITY OUTREACH PAGE
+
+Create public Community Outreach page.
+
+Content:
+“Goodwill Lodge No. 313 believes that charity and service are essential expressions of Masonic work. Through community support, seasonal giving, public events, school support, and charitable partnerships, the lodge seeks to make a positive impact in Ferris and surrounding communities.”
+
+Sections:
+- Service initiatives
+- Food drives
+- School support
+- Holiday giving
+- Community partnerships
+- Donation/support CTA
+- Outreach photo highlights
+- Outreach stories/posts
+
+Admin must be able to:
+- Add/edit outreach posts
+- Upload images
+- Mark featured
+- Publish/unpublish
+- Archive posts
+
+10. MEMBERSHIP INQUIRY PAGE
+
+Create public-safe membership inquiry page.
+
+Do NOT include dues, initiation fees, degree fees, or private process details.
+
+Content:
+“Freemasonry is a journey of character, service, brotherhood, and personal growth. Men interested in learning more about Goodwill Lodge No. 313 are welcome to submit an inquiry.
+
+This page provides general public information only. Dues, initiation fees, private processes, and internal lodge business are not displayed publicly.”
+
+Include:
+- Values of membership
+- General eligibility overview
+- Inquiry form
+- Privacy notice
+
+Inquiry Form Fields:
+- Full name
+- Email
+- Phone
+- City/state
+- How did you hear about us?
+- Message
+- Consent checkbox
+
+Admin must be able to:
+- View inquiries
+- Mark inquiry status:
+  - New
+  - Reviewed
+  - Contacted
+  - Closed
+- Add internal notes
+- Archive inquiries
+- Export inquiries if needed
+
+11. CONTACT PAGE
+
+Create contact page with:
+- General inquiry form
+- Public event inquiry option
+- Community partnership option
+- Membership inquiry link
+- Grand Lodge link
+- Social media links if added by admin
+
+Contact Form Fields:
+- Name
+- Email
+- Phone optional
+- Topic
+- Message
+- Consent checkbox
+
+Do not expose private officer contact info unless admin marks it public.
+
+12. FOOTER
+
+Footer must include:
+- Logo
+- Goodwill Lodge No. 313
+- Ferris, Texas
+- Established August 23, 1947
+- MWPHGLTX link
+- Public navigation links
+- Contact link
+- Social media links
+- Privacy notice
+- Members Login link
+
+ADMIN DASHBOARD
+
+Create a secure admin dashboard.
+
+Admin Dashboard Home:
+Show:
+- Site status
+- Recent updates
+- Pending drafts
+- Recent membership inquiries
+- Recent contact messages
+- Upcoming events
+- Recent gallery uploads
+- Recent audit activity
+
+Admin Sections:
+- Manage Lodge Info
+- Manage Pages
+- Manage Officers
+- Manage Past Worshipful Masters
+- Manage Events
+- Manage Gallery
+- Manage Community Outreach
+- Manage Membership Inquiries
+- Manage Contact Messages
+- Manage Members
+- Manage Members-Only Content
+- Manage Documents
+- Manage Deuce AI Assistant
+- Audit Logs
+- Settings
+
+Manage Lodge Info:
+Admins can edit:
+- Lodge name
+- Lodge number
+- Established date
+- City/state
+- Jurisdiction
+- Logo
+- Mission statement
+- Footer content
+- Social links
+- Grand Lodge link
+- Contact info
+
+Manage Pages:
+Admins can edit:
+- Home page copy
+- About Goodwill Lodge
+- About Prince Hall
+- Lodge History
+- Community Outreach intro
+- Membership Inquiry content
+- Contact page content
+
+Use rich text editor if possible.
+
+Manage Officers:
+Admins can:
+- Add officer
+- Edit officer
+- Upload photo
+- Set title
+- Set term
+- Set bio
+- Set active/inactive
+- Set public/private
+- Reorder officers
+- Archive/delete officers
+
+Manage Past Worshipful Masters:
+Admins can:
+- Add entry
+- Edit entry
+- Upload photo
+- Set years served
+- Add bio/contribution
+- Mark In Memoriam
+- Mark featured
+- Draft/public toggle
+- Bulk CSV import
+- Sort and reorder
+- Archive/delete
+
+Manage Events:
+Admins can:
+- Create event
+- Edit event
+- Upload flyer
+- Set date/time/location
+- Set status
+- Set public/private/members-only
+- Mark featured
+- Add registration link
+- Archive/delete
+- View past events
+
+Manage Gallery:
+Admins can:
+- Upload images/videos
+- Bulk upload
+- Add captions
+- Add categories/tags
+- Mark featured
+- Set public/private/members-only
+- Reorder
+- Archive/delete
+
+Manage Community Outreach:
+Admins can:
+- Create outreach posts
+- Upload images
+- Publish/unpublish
+- Mark featured
+- Archive/delete
+
+Manage Membership Inquiries:
+Admins can:
+- View inquiries
+- Update status
+- Add internal notes
+- Assign follow-up
+- Archive inquiry
+- Export inquiry list
+
+Manage Contact Messages:
+Admins can:
+- View messages
+- Update status
+- Add internal notes
+- Archive message
+
+MEMBERS-ONLY PORTAL
+
+Create a secure Members Login page and members-only portal.
+
+Purpose:
+Brothers should be able to log in and see lodge information that is not meant for the public.
+
+Members-only content may include:
+- Internal lodge announcements
+- Member-only events
+- Meeting notices
+- Lodge documents
+- Forms
+- Dues reminders
+- Officer/member resources
+- Internal calendars
+- Member communications
+- Private photo/video albums marked members-only
+
+Members Portal Pages:
+- Member Dashboard
+- Announcements
+- Member-Only Events
+- Documents & Forms
+- Internal Calendar
+- Officer Resources if role permits
+- Deuce AI Assistant if role permits
+- Profile/Password
+
+Access Rules:
+- Public visitors cannot access members-only content.
+- Members only see content allowed for their role.
+- Officers see officer-level resources.
+- Secretary sees secretary tools/resources.
+- Treasurer sees treasurer tools/resources.
+- Worshipful Master sees leadership tools/resources.
+- Admins manage all public and private content.
+
+Member Account Controls:
+Admins can:
+- Create member account
+- Approve pending account
+- Activate/deactivate member
+- Assign role
+- Reset password placeholder
+- Remove access
+- View last login if available
+
+Do not show members-only content in public search results, public navigation previews, or public pages.
+
+DEUCE AI ASSISTANT MODULE
+
+Add a “Deuce AI Assistant” placeholder inside the admin dashboard and members-only portal.
+
+Important:
+Deuce AI is part of the future Deuce AI Core platform, not hardcoded only for Goodwill.
+For this Goodwill website, build the client-side module/placeholder that can later connect to Deuce AI Core via secure API, tenant ID, role permissions, and feature flags.
+
+MVP Rule:
+If live AI is not connected yet, label the module:
+“Deuce AI Assistant — Coming Soon”
+
+Do not fake live AI responses.
+
+Purpose:
+Deuce AI should help lodge officers and approved admins organize, draft, summarize, calculate, and prepare lodge-related work while keeping sensitive lodge information protected.
+
+Role-Based Deuce AI Modules:
+
+Worshipful Master Assistant:
+- Help draft leadership messages
+- Help prepare meeting agendas
+- Help create vision statements or initiatives
+- Help summarize lodge performance from public/admin data
+- Help draft communications to officers
+- Help prepare public addresses or announcements
+- Help review lodge initiatives
+
+Senior Warden Assistant:
+- Help plan lodge operations
+- Help assist with event coordination planning
+- Help organize internal workflows
+- Help track progress of lodge initiatives
+- Help support leadership transition preparation
+
+Junior Warden Assistant:
+- Help plan fellowship activities
+- Help organize refreshments/events
+- Help draft event logistics checklists
+- Help assist with engagement initiatives
+- Help support morale and participation efforts
+
+Secretary Assistant:
+- Draft meeting notices
+- Draft public announcements
+- Format meeting agendas
+- Organize and summarize non-restricted notes
+- Create document templates
+- Draft correspondence
+- Track administrative tasks
+- Help sort member requests and forms
+
+Treasurer Assistant:
+- Assist with basic calculations as advisory only
+- Help organize financial summaries
+- Help categorize expenses
+- Help prepare budget drafts
+- Help draft financial reports
+- Help track event totals and donations
+- Help identify missing financial information
+
+Document Assistant:
+- Help organize uploaded files
+- Summarize documents only when allowed by permissions
+- Generate templates
+- Help categorize documents
+- Help create structured reports
+
+Membership Assistant:
+- Help organize membership inquiries
+- Draft follow-up messages
+- Generate public-safe responses
+- Help classify inquiry types
+- Do not expose private membership processes publicly
+
+Event Assistant:
+- Draft event descriptions
+- Create flyer wording
+- Generate RSVP language
+- Summarize event outcomes
+- Draft thank-you messages
+- Organize gallery captions
+
+Community Outreach Assistant:
+- Draft outreach recaps
+- Draft thank-you letters
+- Help summarize service impact
+- Help create public-safe community updates
+
+Global AI Rules:
+- Advisory-only at MVP
+- No automatic publishing
+- No automatic financial changes
+- No automatic member approvals
+- No automatic officer updates
+- No automatic document sharing
+- No sending emails automatically
+- No modifying sensitive data without human approval
+- No public-facing output without review
+- No restricted Masonic content in public outputs
+
+Confirmation System:
+Before any AI-assisted content is saved, published, emailed, or used:
+- Show preview of generated content
+- Require explicit user confirmation
+- Show “Before vs After” comparison if editing existing content
+- Require “Confirm Changes” action
+- Log confirmation in audit logs
+
+Privacy & Policy Acknowledgment:
+Before using Deuce AI, require the user to acknowledge:
+
+“I understand that AI-generated content must be reviewed and approved before use. I will not use this tool to expose private lodge information, restricted Masonic content, ritual work, degree work, private financial information, or sensitive data.”
+
+Users must accept this before using the assistant.
+
+AI Permission Model:
+- Worshipful Master: leadership-level AI tools
+- Senior Warden: operations/planning tools
+- Junior Warden: fellowship/event support tools
+- Secretary: admin/document/communication tools
+- Treasurer: financial advisory tools only
+- Lodge Admin: full AI module management
+- Super Admin: full platform configuration
+- Members: limited/general AI tools only if enabled
+
+AI Audit Logging:
+Track:
+- User
+- Role
+- Prompt category
+- Prompt text if safe to store
+- Output summary
+- Timestamp
+- Action taken
+- Confirmation status
+
+Future Deuce AI Core Connection:
+Design the module so it can later connect to:
+- Deuce AI Core API
+- Tenant ID
+- API keys
+- Role permissions
+- Feature flags
+- Prompt templates
+- Usage tracking
+- Cost controls
+- Approval workflows
+- AI provider settings
+
+For now, build the UI and database foundation without pretending live AI is active.
+
+AUDIT LOGGING
+
+Audit logs must track:
+- Lodge info changes
+- Page edits
+- Officer changes
+- Past Worshipful Master changes
+- Event changes
+- Gallery changes
+- Community outreach changes
+- Membership inquiry notes/status changes
+- Contact message status changes
+- User role changes
+- Members-only content changes
+- Deuce AI acknowledgement
+- AI-assisted draft confirmations if applicable
+- Login/security events if possible
+
+Each audit log should include:
+- User
+- Role
+- Action
+- Entity type
+- Entity ID
+- Timestamp
+- Before/after summary when possible
+
+SECURITY REQUIREMENTS
+
+Implement:
+- Secure authentication
+- Role-based authorization on backend
+- Strong password rules
+- Protected admin routes
+- Protected member routes
+- Public/private/members-only visibility checks
+- Soft delete/archive where possible
+- Confirmation before destructive actions
+- Environment variables for secrets
+- No hardcoded passwords in source code
+- No sensitive public exposure
+- Admin approval for member accounts
+- Basic rate limiting or placeholder for abuse prevention
+- Secure file upload validation
+
+CONTENT VISIBILITY MODEL
+
+Every content item should support visibility:
+- Public
+- Members Only
+- Officers Only
+- Admin Only
+- Draft
+- Archived
+
+Public pages must only render public/published content.
+
+Members portal must render only content allowed for the logged-in user’s role.
+
+SEO REQUIREMENTS
+
+Add SEO metadata for public pages.
+
+Keywords:
+- Goodwill Lodge 313
+- Goodwill Lodge No. 313 Ferris Texas
+- Prince Hall Masons Ferris Texas
+- MWPHGLTX
+- Most Worshipful Prince Hall Grand Lodge of Texas
+- Prince Hall Freemasonry Texas
+- Masonic lodge Ferris TX
+
+Suggested Homepage Meta Description:
+“Goodwill Lodge No. 313 serves Ferris, Texas under the jurisdiction of the Most Worshipful Prince Hall Grand Lodge of Texas. Explore our history, officers, events, membership inquiry, gallery, and community outreach.”
+
+ACCESSIBILITY REQUIREMENTS
+
+Use:
+- High color contrast
+- Alt text for images
+- Proper form labels
+- Keyboard navigation
+- Mobile-friendly layouts
+- Readable font sizes
+- Clear button states
+- Accessible modals/lightboxes
+- Semantic HTML where possible
+
+TESTING / README REQUIREMENTS
+
+Create a README or testing checklist page with:
+
+Public Site Testing:
+- How to preview the public site
+- How to verify navigation
+- How to test mobile view
+- How to confirm public pages do not show private content
+
+Admin Testing:
+- How to log into admin
+- How to edit lodge info
+- How to create/edit officers
+- How to add Past Worshipful Masters
+- How to create events
+- How to upload gallery items
+- How to manage membership inquiries
+- How to manage contact messages
+
+Members Portal Testing:
+- How to create/approve a member
+- How to assign roles
+- How to test member login
+- How to test officer permissions
+- How to confirm members-only content is hidden from the public
+
+Deuce AI Testing:
+- How to view the Deuce AI Assistant placeholder
+- How to verify role-based AI modules display correctly
+- How to verify policy acknowledgment appears
+- How to verify no fake live AI responses are shown
+
+Launch Testing:
+- Check forms
+- Check file uploads
+- Check responsiveness
+- Check private route protection
+- Check footer links
+- Check Grand Lodge link
+- Check SEO titles/descriptions
+
+DOMAIN / GO-LIVE PREP
+
+Prepare the app for future domain connection.
+
+Include instructions for:
+- Connecting a custom domain
+- Setting environment variables
+- Running production build
+- Enabling HTTPS
+- Testing forms before launch
+- Testing login before launch
+- Testing mobile view
+- Final launch checklist
+
+REUSABLE LODGE WEBSITE SYSTEM
+
+Build this in a way that can eventually be reused for other lodges.
+
+Avoid hardcoding Goodwill-specific logic where possible.
+
+The system should support future reuse by changing:
+- Lodge name
+- Lodge number
+- Logo
+- Established date
+- Jurisdiction
+- City/state
+- Officers
+- Past Masters
+- Events
+- Gallery
+- Outreach content
+- Membership page copy
+- Grand Lodge links
+
+This should be the foundation for a reusable lodge website product powered later by Deuce AI Core.
+
+IMPORTANT FINAL RULES:
+- Do not fake functionality.
+- If a feature is only a placeholder, label it clearly as “Coming Soon” or “Planned.”
+- Deuce AI should be placeholder/client-side ready only unless a real AI backend is intentionally connected.
+- Keep public and private content strictly separated.
+- Make admin content editing simple and clear.
+- Prioritize security, permissions, and clean structure over flashy effects.
